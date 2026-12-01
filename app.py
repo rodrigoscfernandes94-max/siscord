@@ -1,8 +1,13 @@
 import os
 import json
-from flask import Flask, render_template_string, request, jsonify
+from flask import Flask, render_template_string, request, jsonify, send_from_directory
 
 app = Flask(__name__)
+
+# Rota para servir a imagem oficial do Cmdo DAAe Ex diretamente da pasta raiz
+@app.route("/cmdo_daae.png")
+def serve_emblem():
+    return send_from_directory(os.getcwd(), "cmdo_daae.png")
 
 DB_FILE = "siscord_database.json"
 
@@ -99,55 +104,9 @@ HTML_CONTENT = """
         <header class="bg-military-900 text-white shadow-lg border-b-4 border-amber-500 relative z-20">
             <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div class="flex items-center gap-3.5">
-                    <div class="bg-white/95 p-1.5 rounded-xl border-2 border-amber-400 shadow-md flex items-center justify-center shrink-0">
-                        <!-- Distintivo Oficial Cmdo DAAe Ex (Vetorizado de Alta Nitidez) -->
-                        <svg viewBox="0 0 200 250" class="w-11 h-14" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Contorno Escudo Exterior -->
-                            <path d="M 10,10 L 190,10 L 190,150 C 190,205 100,242 100,242 C 100,242 10,205 10,150 Z" fill="#ffffff" stroke="#eab308" stroke-width="8"/>
-                            <!-- Faixa Superior Vermelha -->
-                            <rect x="14" y="14" width="172" height="22" fill="#dc2626"/>
-                            <!-- Linha Fina Amarela Central -->
-                            <rect x="14" y="36" width="172" height="4" fill="#eab308"/>
-                            <!-- Faixa Inferior Azul -->
-                            <rect x="14" y="40" width="172" height="22" fill="#0284c7"/>
-                            <!-- Linha Divisória Amarela -->
-                            <rect x="14" y="62" width="172" height="5" fill="#eab308"/>
-                            <!-- Texto CMDO DAAE EX -->
-                            <text x="100" y="47" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="20" fill="#ffffff" stroke="#a16207" stroke-width="1" text-anchor="middle" letter-spacing="0.5">CMDO DAAE EX</text>
-                            
-                            <!-- Sabre / Emblema Central Exército -->
-                            <g transform="translate(100, 118)">
-                                <!-- Raios Metálicos -->
-                                <polygon points="0,-48 7,-34 19,-44 20,-28 34,-33 28,-18 42,-16 30,-4 42,6 27,12 34,26 19,24 19,38 7,28 0,40 -7,28 -19,38 -19,24 -34,26 -27,12 -42,6 -30,-4 -42,-16 -28,-18 -34,-33 -20,-28 -19,-44 -7,-34" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
-                                <!-- Punho do Sabre -->
-                                <rect x="-12" y="25" width="24" height="5" rx="2" fill="#94a3b8" stroke="#475569" stroke-width="1"/>
-                                <rect x="-4" y="30" width="8" height="14" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
-                                <circle cx="0" cy="46" r="5" fill="#94a3b8" stroke="#475569" stroke-width="1"/>
-                                <!-- Oval Verde, Amarelo e Azul -->
-                                <ellipse cx="0" cy="-4" rx="21" ry="28" fill="#16a34a" stroke="#15803d" stroke-width="1.5"/>
-                                <ellipse cx="0" cy="-4" rx="16" ry="22" fill="#facc15"/>
-                                <ellipse cx="0" cy="-4" rx="12" ry="17" fill="#0284c7"/>
-                                <!-- Cruzeiro do Sul -->
-                                <circle cx="0" cy="-14" r="1.8" fill="#ffffff"/>
-                                <circle cx="0" cy="7" r="2" fill="#ffffff"/>
-                                <circle cx="-6" cy="-4" r="1.6" fill="#ffffff"/>
-                                <circle cx="6" cy="-5" r="1.6" fill="#ffffff"/>
-                                <circle cx="2" cy="0" r="1.2" fill="#ffffff"/>
-                            </g>
-
-                            <!-- Escudete Inferior da Artilharia Antiaérea -->
-                            <g transform="translate(100, 198)">
-                                <path d="M -34,-26 L 34,-26 L 34,4 C 34,24 0,36 0,36 C 0,36 -34,24 -34,4 Z" fill="#ffffff" stroke="#dc2626" stroke-width="4"/>
-                                <path d="M -31,-23 L 31,-23 L 31,3 C 31,21 0,32 0,32 C 0,32 -31,21 -31,3 Z" fill="none" stroke="#eab308" stroke-width="1.2"/>
-                                <!-- Granada Alada Vermelha -->
-                                <circle cx="0" cy="10" r="9" fill="#dc2626"/>
-                                <!-- Chamas -->
-                                <path d="M -6,2 Q -10,-6 -4,-4 Q -2,-12 0,-6 Q 2,-12 4,-4 Q 10,-6 6,2 Z" fill="#dc2626"/>
-                                <!-- Asas -->
-                                <path d="M -8,8 Q -22,2 -28,-6 Q -22,6 -16,9 Q -24,9 -26,7 Q -18,14 -9,13 Z" fill="#dc2626"/>
-                                <path d="M 8,8 Q 22,2 28,-6 Q 22,6 16,9 Q 24,9 26,7 Q 18,14 9,13 Z" fill="#dc2626"/>
-                            </g>
-                        </svg>
+                    <div class="bg-white/95 p-1 rounded-xl border-2 border-amber-400 shadow-md flex items-center justify-center shrink-0">
+                        <!-- Imagem Oficial Exata do Cmdo DAAe Ex -->
+                        <img src="/cmdo_daae.png" alt="Cmdo DAAe Ex" class="w-11 h-14 object-contain">
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
